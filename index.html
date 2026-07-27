@@ -511,10 +511,11 @@
   /* ---------- Mini player (persistent, hidden on playlist detail) ---------- */
   .mini-player{
     position:fixed;left:var(--sidebar-w);right:0;bottom:0;
-    background:rgba(25,22,41,.92);backdrop-filter:blur(10px);
+    background:linear-gradient(180deg,#201C36 0%,#181530 100%);
     border-top:1px solid var(--line-soft);
     padding:10px 22px;display:flex;align-items:center;gap:14px;
-    z-index:50;transform:translateY(110%);transition:transform .25s ease;
+    z-index:60;transform:translateY(110%);transition:transform .25s ease;
+    box-shadow:0 -8px 20px -6px rgba(0,0,0,.45);
   }
   .mini-player.show{transform:translateY(0);}
   .mini-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;cursor:pointer;}
