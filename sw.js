@@ -1,4 +1,4 @@
-const CACHE_NAME = 'the-archive-shell-v3';
+const CACHE_NAME = 'the-archive-shell-v4';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
