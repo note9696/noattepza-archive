@@ -593,27 +593,24 @@
     .nav-item{
       flex-direction:column;gap:3px;font-size:9.5px;padding:8px 6px;border-radius:10px;
       min-width:52px;min-height:52px;justify-content:center;
+      transition:top .2s ease, width .2s ease, height .2s ease, border-radius .2s ease,
+                 background .2s ease, box-shadow .2s ease, color .2s ease;
     }
-    .nav-item svg{width:19px;height:19px;}
+    .nav-item svg{width:19px;height:19px;transition:color .2s ease;}
     .nav-item[data-route="home"]{order:1;}
     .nav-item[data-route="create"]{order:2;}
     .nav-item[data-route="upload"]{order:3;}
     .nav-item[data-route="songs"]{order:4;}
 
-    /* Elevated FAB for the primary "upload" action, hybrid-style */
-    .nav-item[data-route="upload"]{
+    /* Whichever menu is selected lifts up into a round orange button — upload included, same as its siblings */
+    .nav-item.active{
       position:relative;top:-16px;width:54px;height:54px;min-width:54px;min-height:54px;
-      border-radius:50%;padding:0;font-size:0;
+      border-radius:50%;padding:0;font-size:0;border-color:transparent;
       background:linear-gradient(155deg,var(--amber),var(--amber-deep));
-      border:3px solid var(--bg);
       box-shadow:0 8px 20px -6px rgba(232,163,61,.6);
+      color:#14131F;
     }
-    .nav-item[data-route="upload"] svg{width:22px;height:22px;color:#14131F;}
-    .nav-item[data-route="upload"]:hover,
-    .nav-item[data-route="upload"].active{
-      background:linear-gradient(155deg,var(--amber),var(--amber-deep));
-      box-shadow:0 0 0 4px rgba(232,163,61,.28),0 8px 20px -6px rgba(232,163,61,.6);
-    }
+    .nav-item.active svg{width:22px;height:22px;color:#14131F;}
 
     /* Slim top bar shown only on mobile, since the sidebar/brand moved to the bottom */
     .mobile-topbar{
@@ -629,7 +626,10 @@
     .mobile-topbar-text{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;}
 
     .main{margin-left:0;padding:calc(70px + env(safe-area-inset-top,0)) 16px calc(150px + env(safe-area-inset-bottom,0));}
-    .mini-player{left:0;bottom:calc(64px + env(safe-area-inset-bottom,0));padding:9px 14px;}
+    .mini-player{
+      left:0;bottom:calc(64px + env(safe-area-inset-bottom,0));padding:9px 14px;
+      transform:translateY(calc(100% + 64px + env(safe-area-inset-bottom,0) + 24px));
+    }
     .mini-title{max-width:150px;}
     h1.page-title{font-size:26px;}
     .cassette{max-width:none;}
