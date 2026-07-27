@@ -107,6 +107,8 @@
     max-width:1080px;
   }
 
+  .mobile-topbar{display:none;}
+
   .view-head{margin-bottom:26px;}
   .eyebrow{
     font-family:var(--mono);font-size:11px;letter-spacing:.18em;
@@ -571,29 +573,86 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-  /* ---------- Responsive ---------- */
+  /* ---------- Responsive: Bottom-Nav Hybrid ---------- */
   @media (max-width:820px){
     :root{--sidebar-w:0px;}
+
+    /* Sidebar becomes a fixed bottom tab bar */
     .sidebar{
       width:100%;height:64px;top:auto;bottom:0;left:0;right:0;
       flex-direction:row;padding:0 6px;border-right:none;border-top:1px solid var(--line-soft);
       align-items:center;justify-content:space-around;
+      background:linear-gradient(0deg, var(--bg-2) 60%, #15132199 100%);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      padding-bottom:env(safe-area-inset-bottom,0);
+      height:calc(64px + env(safe-area-inset-bottom,0));
     }
     .brand,.sidebar-foot,.nav-spacer{display:none;}
-    .nav-list{flex-direction:row;width:100%;justify-content:space-around;}
-    .nav-item{flex-direction:column;gap:3px;font-size:9.5px;padding:8px 6px;border-radius:10px;}
+    .nav-list{flex-direction:row;width:100%;justify-content:space-around;align-items:flex-end;height:64px;}
+    .nav-item{
+      flex-direction:column;gap:3px;font-size:9.5px;padding:8px 6px;border-radius:10px;
+      min-width:52px;min-height:52px;justify-content:center;
+    }
     .nav-item svg{width:19px;height:19px;}
-    .main{margin-left:0;padding:22px 16px 150px;}
-    .mini-player{left:0;bottom:64px;padding:9px 14px;}
+    .nav-item[data-route="home"]{order:1;}
+    .nav-item[data-route="create"]{order:2;}
+    .nav-item[data-route="upload"]{order:3;}
+    .nav-item[data-route="songs"]{order:4;}
+
+    /* Elevated FAB for the primary "upload" action, hybrid-style */
+    .nav-item[data-route="upload"]{
+      position:relative;top:-16px;width:54px;height:54px;min-width:54px;min-height:54px;
+      border-radius:50%;padding:0;font-size:0;
+      background:linear-gradient(155deg,var(--amber),var(--amber-deep));
+      border:3px solid var(--bg);
+      box-shadow:0 8px 20px -6px rgba(232,163,61,.6);
+    }
+    .nav-item[data-route="upload"] svg{width:22px;height:22px;color:#14131F;}
+    .nav-item[data-route="upload"]:hover,
+    .nav-item[data-route="upload"].active{
+      background:linear-gradient(155deg,var(--amber),var(--amber-deep));
+      box-shadow:0 0 0 4px rgba(232,163,61,.28),0 8px 20px -6px rgba(232,163,61,.6);
+    }
+
+    /* Slim top bar shown only on mobile, since the sidebar/brand moved to the bottom */
+    .mobile-topbar{
+      display:flex;align-items:center;gap:10px;
+      position:fixed;top:0;left:0;right:0;height:56px;z-index:45;
+      padding:env(safe-area-inset-top,0) 18px 0;
+      background:linear-gradient(180deg,var(--bg-2) 0%, #15132199 100%);
+      border-bottom:1px solid var(--line-soft);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    }
+    .mobile-topbar .brand-mark{width:28px;height:28px;border-radius:8px;}
+    .mobile-topbar .brand-mark svg{width:15px;height:15px;}
+    .mobile-topbar-text{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;}
+
+    .main{margin-left:0;padding:calc(70px + env(safe-area-inset-top,0)) 16px calc(150px + env(safe-area-inset-bottom,0));}
+    .mini-player{left:0;bottom:calc(64px + env(safe-area-inset-bottom,0));padding:9px 14px;}
     .mini-title{max-width:150px;}
     h1.page-title{font-size:26px;}
     .cassette{max-width:none;}
     .tiktok-input-row{flex-direction:column;}
+
+    /* Newer toolbar components: full-width stacking + bigger touch targets on small screens */
+    .songs-toolbar{gap:8px;}
+    .sort-select,.songs-toolbar .search-row{flex:1 1 100%;}
+    .chip-toggle{padding:10px 14px;}
+    .bulk-bar{flex-direction:column;align-items:stretch;}
+    .bulk-actions{width:100%;}
+    .bulk-actions .btn{flex:1;}
+    .select-check{width:24px;height:24px;}
   }
 </style>
 </head>
 <body>
 <div class="shell">
+  <header class="mobile-topbar">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 4a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm-4.5 1.5A1.5 1.5 0 118.99 10a1.5 1.5 0 01-1.5-1.5zm9 0A1.5 1.5 0 1118 10a1.5 1.5 0 01-1.5-1.5z"/></svg>
+    </div>
+    <div class="mobile-topbar-text">Noattepza Archive</div>
+  </header>
   <nav class="sidebar">
     <div class="brand">
       <div class="brand-mark">
